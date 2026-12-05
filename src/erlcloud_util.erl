@@ -6,12 +6,13 @@
 
 -define(MAX_ITEMS, 1000).
 
+%% crypto:hmac/3 was removed in Erlang/OTP 24; crypto:mac/4 has been there since OTP 22.1.
 sha_mac(K, S) ->
-    crypto:hmac(sha, K, S).
+    crypto:mac(hmac, sha, K, S).
 
 
 sha256_mac(K, S) ->
-    crypto:hmac(sha256, K, S).
+    crypto:mac(hmac, sha256, K, S).
 
 sha256(V) ->
     crypto:hash(sha256, V).
